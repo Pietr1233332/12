@@ -1,0 +1,25 @@
+{
+  "ollama_url": "http://127.0.0.1:11434",
+  "main_model": "qwen3.5:9b",
+  "helper_model": "qwen2.5-coder:7b",
+  "auditor_model": "qwen3.5:9b",
+  "num_ctx": 32768,
+  "keep_alive": "10m",
+  "brainstorm_rounds": 1,
+  "geometry": null,
+  "main_splitter_sizes": [
+    401,
+    689,
+    474
+  ],
+  "left_splitter_sizes": [
+    220,
+    551
+  ],
+  "brainstorm_models": [
+    "qwen3.5:9b",
+    "qwen3:8b",
+    "qwen3.5:9b"
+  ],
+  "brainstorm_moderator_model": "qwen3.5:9b"
+}
