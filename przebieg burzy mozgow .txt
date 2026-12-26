@@ -1,0 +1,733 @@
+Warsztat projektowania aplikacji
+Opisz pomysł lub problem użytkownika.
+TY · PYTANIE BADAWCZE
+przydala by mi sie aplikacja na windows do sprawdzania zuzycia zasobow (wszystkich gpu, cpu, ram) i temperatury. Gpu, cpu, ram. aplikacja z gui w stylu zegarow/licznikow w samochodzie. aplikacja portable uruchamiana .exe
+Rozpoczynam 4-etapowy warsztat: Product Owner definiuje problem i ograniczenia → Researcher generuje możliwości → Prototyper ocenia wykonalność i szkicuje MVP → Product Owner wybiera 2–3 kierunki i zapisuje Product Brief. Warsztat jest opcjonalny i nie koduje.
+▸ Sprawdzam dostępność skonfigurowanych modeli Ollama.
+Przydział modeli — Agent 1 — Moderator / Product Owner: qwen3.5:9b; Agent 2 — Eksplorator / Kreatywny Researcher: qwen3:8b; Agent 3 — Krytyk / Feasibility & Prototyper: qwen3.5:9b
+▸ Zbieram skrócony kontekst projektu: pamięć, strukturę i kluczowe pliki.
+Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 225 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 518 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,036 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,559 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,075 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,589 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,103 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,620 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,135 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,651 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,164 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,677 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,190 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,706 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,219 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia · qwen3.5:9b
+# ETAP 1/4 — DEFINICJA PROBLEMU I RAM PROJEKTU
+**Agent:** Moderator / Product Owner 
+**Status:** Zakończony 
+
+## Dokumentacja Definicji Projektu (PROJECT.md)
+
+### Opis projektu
+Aplikacja typu portable dla systemu Windows służąca do monitorowania zużycia zasobów sprzętowych (CPU, RAM, wszystkie karty GPU) oraz temperatury w czasie rzeczywistym. Interfejs użytkownika ma naśladować styl zegarów i liczników samochodowych. Aplikacja uruchamiana jest jako pojedynczy plik .exe bez konieczności instalacji.
+
+### 1. Problem do rozwiązania
+Użytkownicy potrzebują narzędzia, które w sposób wizualny i natychmiastowy informuje o stanie zdrowia sprzętu komputera (obciążenie procesora, pamięci operacyjnej, kart graficznych oraz temperatury), umożliwiając szybkie wykrywanie anomalii termicznych lub wysokich obciążeń.
+
+### 2. Użytkownik / Grupa docelowa
+- Posiadacze komputerów stacjonarnych i laptopów z dedykowanymi GPU.
+- Głównie gracze, entuzjaści sprzętu (PC Enthusiasts), administratorzy systemów oraz osoby pracujące na stacjach roboczych wymagających monitorowania stabilności termicznej.
+
+### 3. Cel i oczekiwana wartość
+Stworzenie lekkiego narzędzia do przeglądania statusu systemu bez instalacji dodatkowego oprogramowania, dostarczającego przejrzystą informację wizualną (dashboard) o obciążeniach sprzętowych w celu zapobiegania przegrzewaniu się komponentów.
+
+### 4. Znane ograniczenia
+- **Platforma:** System operacyjny Windows (10/11).
+- **Architektura:** Aplikacja musi być portable (uruchamiana z dysku, bez instalacji w systemie), co może ograniczać dostęp do niektórych API wymagających uprawnień administratora lub rejestracji.
+- **Dostępność danych:** Dokładność temperatur i zużycia zależy od sterowników sprzętowych oraz dostępnych interfejsów (WMI, OpenCL, Vulkan, DirectX). Nie wszystkie karty GPU mogą udostępniać dane termiczne w identyczny sposób.
+- **Czas/Budżet:** Brak określonych limitów czasowych i budżetowych na ten etap; priorytetem jest funkcjonalność MVP (Minimum Viable Product).
+
+### 5. Założenia
+- Użytkownik posiada zainstalowane standardowe sterowniki sprzętowe dla procesora, pamięci RAM oraz kart graficznych.
+- Dane termiczne są dostępne przez interfejsy systemowe lub API producentów GPU bez konieczności rootowania systemu (w granicach uprawnień użytkownika).
+- Interfejs GUI nie wymaga zewnętrznych bibliotek renderujących poza standardowymi narzędziami dostępnymi w środowisku uruchomieniowym .exe.
+
+### 6. Pytania otwarte
+- Czy aplikacja ma obsługiwać logowanie zdarzeń do pliku lub rejestr?
+- Jakich konkretnie progów temperatury użytkownik oczekuje (domyślne ustawienia)?
+- Czy interfejs powinien pozwalać na zmianę kolorystyki w czasie rzeczywistym przy przekroczeniu progu obciążenia?
+
+---
+
+## Aktualny stan projektu (CURRENT_STATE.json)
+
+```json
+{
+"schema": 1,
+"created_at": "2026-12-26 15:30:45",
+"last_opened": "2026-12-26 15:30:45",
+"last_file": "PROJECT.md",
+"last_task": "ETAP_1_DEFINICJA_PROBLEMU_I_RAM_PROJEKTU",
+"known_limitations": [
+"Platforma Windows tylko",
+"Wymagania portable (bez instalacji)",
+"Zależność od dostępnych API sprzętowych"
+],
+"next_steps": [
+"Przejście do ETAPU 2: Architektura i Wybór Technologii",
+"Analiza dostępnych bibliotek monitoringu GPU/CPU/RAM w środowisku portable."
+]
+}
+```
+
+## Ustalenia (DECISIONS.md)
+
+### Ważne decyzje architektoniczne, których agent nie powinien samowolnie zmieniać.
+- **Cel projektu:** Monitoring zasobów i temperatury na Windowsie z GUI w stylu dashboardu samochodowego.
+- **Wymaganie portability:** Aplikacja musi działać jako pojedynczy plik .exe bez instalacji (lub self-extracting).
+- **Neutralność technologiczna:** Na tym etapie nie wybieramy konkretnego języka programowania ani frameworka; decyzja należy do następnego agenta.
+
+## Następne zadania (TODO.md)
+
+- [ ] Przejście do ETAPU 2: Architektura i Wybór Technologii
+- [ ] Weryfikacja dostępności API monitoringu temperatury dla głównych producentów GPU (NVIDIA, AMD, Intel).
+- [ ] Określenie wymagań dotyczących uprawnień administratora w kontekście portability.
+
+## Historia zmian (CHANGELOG.md)
+
+### 2026-12-26 — ETAP 1: Definicja problemu i ram projektu
+- Zdefiniowano problem do rozwiązania oraz grupę docelową.
+- Określono cel, oczekiwane wartości oraz znane ograniczenia (platforma Windows, portable).
+- Sformułowane założenia techniczne oraz pytania otwarte wymagające dalszej analizy w ETAPU 2.
+▸ Zakończono wypowiedź: Agent 1 — Moderator / Product Owner · Problem + użytkownik + ograniczenia
+Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości analizuje pomysł · qwen3:8b
+▸ Start wypowiedzi: Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 155 s, bezczynność maks. 35 s.
+▸ Thinking · qwen3:8b: thinking włączony (model deklaruje capability 'thinking')
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 513 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 1,027 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 1,541 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 2,055 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 2,572 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 3,085 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości (qwen3:8b) nadal analizuje — thinking wygenerował 3,598 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości · qwen3:8b
+### **Koncepcje aplikacji/funkcji (5–8)** 
+1. **Minimalistyczny dashboard z analogowymi wskazówkami** 
+- **Wartość dla użytkownika:** Szybki, wizualny przegląd obciążenia z elementami typowymi dla dashboardów samochodowych (np. wskazówki, liczniki). 
+- **Persony:** Gracze, entuzjaści sprzętu. 
+- **User Journey:** Uruchomienie aplikacji → Wizualizacja czasowej linii temperatury i obciążenia → Ostrzeżenie przy przekroczeniu progu. 
+- **Interfejs:** Analogowe wskazówki (np. dla CPU, GPU) + cyfrowe wartości. 
+- **Alternatywy:** Inspiracja z narzędzi typu *HWMonitor* z przekształconym interfejsem. 
+
+2. **Modularny interfejs z możliwością dostosowania metryk** 
+- **Wartość dla użytkownika:** Użytkownik wybiera, które dane chce widzieć (np. tylko GPU, tylko RAM) i ustawia progi ostrzeżeń. 
+- **Persony:** Budownicze PC, overclockerzy. 
+- **User Journey:** Konfiguracja metryk → Uruchomienie → Ostrzeżenie przy przekroczeniu progu. 
+- **Interfejs:** Drag-and-drop widgety (np. wykresy, liczniki). 
+- **Alternatywy:** Inspiracja z *Open Hardware Monitor* z możliwością personalizacji. 
+
+3. **Integracja z logami systemowymi i historią danych** 
+- **Wartość dla użytkownika:** Możliwość śledzenia trendów zużycia i temperatury w czasie. 
+- **Persony:** Administratorzy systemów, badacze. 
+- **User Journey:** Zapisywanie danych → Analiza trendów → Ustawianie alertów na podstawie historii. 
+- **Interfejs:** Wykresy czasowe + tabela z logami. 
+- **Alternatywy:** Inspiracja z narzędzi typu *CrystalDiskInfo* z rozszerzonymi funkcjami analizy. 
+
+4. **Aplikacja z kompatybilnością z urządzeniami mobilnymi (np. przez Bluetooth)** 
+- **Wartość dla użytkownika:** Monitorowanie z telefonu lub tabletu. 
+- **Persony:** Pracownicy zdalni, IT support. 
+- **User Journey:** Połączenie urządzenia → Wizualizacja danych na ekranie mobilnym → Ostrzeżenie. 
+- **Interfejs:** Minimalistyczny interfejs mobilny (np. kolorowe liczniki). 
+- **Alternatywy:** Inspiracja z aplikacji typu *Sensor* z rozszerzonymi możliwościami połączeń. 
+
+5. **Inteligentne ostrzeżenia oparte na uczeniu maszynowym** 
+- **Wartość dla użytkownika:** Prognozowanie przegrzewania się sprzętu na podstawie historycznych danych. 
+- **Persony:** System administratorzy, użytkownicy z wysokimi wymaganiami. 
+- **User Journey:** Wczytanie danych → Analiza przez model → Ostrzeżenie przed przegrzaniem. 
+- **Interfejs:** Wykresy z trendami + kolorowe wskazówki. 
+- **Alternatywy:** Inspiracja z narzędzi typu *Predictive Maintenance* z zastosowaniem do sprzętu komputerowego. 
+
+6. **Tryb "ciszny" z minimalnym interfejsem** 
+- **Wartość dla użytkownika:** Brak nadmiernego pobudzenia, tylko krytyczne ostrzeżenia. 
+- **Persony:** Użytkownicy chcący minimalizować interfejs. 
+- **User Journey:** Włączenie trybu cichego → Ostrzeżenie tylko przy krytycznych wartościach. 
+- **Interfejs:** Kolorowe liczniki bez dodatkowych elementów. 
+- **Alternatywy:** Inspiracja z narzędzi typu *Task Manager* z minimalnym interfejsem. 
+
+7. **Integracja z chmurą do przechowywania danych** 
+- **Wartość dla użytkownika:** Dostęp do danych z dowolnego miejsca. 
+- **Persony:** Zespół IT, badacze. 
+- **User Journey:** Przesyłanie danych do chmury → Analiza z poziomu innych urządzeń. 
+- **Interfejs:** Panel zarządzania chmurą + wykresy. 
+- **Alternatywy:** Inspiracja z narzędzi typu *Cloud Monitoring* z zastosowaniem do sprzętu. 
+
+8. **Wizualizacja w formie mapy 3D (np. dla GPU)** 
+- **Wartość dla użytkownika:** Wizualizacja obciążenia w formie przestrzennej. 
+- **Persony:** Entuzjaści sprzętu, programiści. 
+- **User Journey:** Uruchomienie → Wizualizacja 3D obciążenia → Ostrzeżenie. 
+- **Interfejs:** 3D mapy z kolorowymi wskazówkami. 
+- **Alternatywy:** Inspiracja z narzędzi typu *GPU-Z* z przekształconym interfejsem. 
+
+---
+
+### **Persony (2–3)** 
+1. **Gracz (PC Enthusiast):** Wymaga real-time monitoringu GPU, temperatury i obciążenia podczas gier. 
+2. **Administrator systemu:** Potrzebuje śledzenia trendów i logów do analizy wydajności. 
+3. **Użytkownik zdalny (IT Support):** Chce monitorować stacje robocze z innych urządzeń. 
+
+---
+
+### **Przykładowy user journey** 
+1. Uruchomienie aplikacji (np. z USB). 
+2. Wybór trybu (minimalistyczny, modułowy, 3D). 
+3. Wizualizacja danych w czasie rzeczywistym (np. wskazówki, wykresy). 
+4. Ostrzeżenie przy przekroczeniu progu temperatury lub obciążenia. 
+5. Zapisanie danych do pliku lub chmury (opcjonalnie). 
+
+---
+
+### **Warianty interfejsu i funkcji** 
+- **Styl analogowy:** Wskazówki, liczniki, kolorowe wskazówki. 
+- **Styl cyfrowy:** Wykresy, tabele, kolorowe ikonki. 
+- **Styl 3D:** Mapy przestrzenne, animacje. 
+- **Tryb minimalny:** Tylko krytyczne ostrzeżenia bez dodatkowych elementów. 
+
+---
+
+### **Alternatywne podejścia lub analogie** 
+- **Inspiracja z *HWMonitor*:** Wizualizacja danych w formie liczników. 
+- **Inspiracja z *Open Hardware Monitor*:** Modularny interfejs z możliwością dostosowania. 
+- **Inspiracja z *Sensor* (Android):** Mobilne monitorowanie sprzętu. 
+
+---
+
+### **3 najbardziej odmiennych kierunków** 
+1. **Inteligentne ostrzeżenia oparte na uczeniu maszynowym** (prognostyczne analizy). 
+2. **Integracja z chmurą i mobilnymi urządzeniami** (dostęp do danych z dowolnego miejsca). 
+3. **Wizualizacja w formie mapy 3D** (unikalna prezentacja danych).
+▸ Zakończono wypowiedź: Agent 2 — Eksplorator / Kreatywny Researcher · generowanie możliwości
+Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 225 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 518 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,032 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,544 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,056 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,571 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,087 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,600 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,117 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,632 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,151 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,665 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,180 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,693 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,210 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,725 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,247 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,763 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,276 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,790 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,305 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,822 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 11,339 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI (qwen3.5:9b) nadal analizuje — thinking wygenerował 11,852 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI · qwen3.5:9b
+# ETAP 3/4 — WYKONALNOŚĆ I SZKIC PROTOTYPU
+**Agent:** Krytyk / Feasibility & Prototyper 
+**Status:** Zakończony 
+
+---
+
+## 1) Pytania krytyczne i brakujące decyzje
+
+Zanim przejdziemy do prototypowania, należy ustalić kluczowe niepewności techniczne i biznesowe:
+
+* **Dostępność API bez uprawnień administratora (Admin Rights):**
+* Czy aplikacja ma prosić o podniesienie priorytetu lub uprawnienia admin przy starcie? To zwiększa bezpieczeństwo, ale może blokować uruchomienie przez UAC.
+* Alternatywa: Działanie w trybie "Best Effort" – jeśli API GPU wymaga uprawnień administratora (częste dla NVIDIA/AMD), aplikacja wyświetla komunikat o braku dostępu zamiast się zawieszać, ale nadal pokazuje dane CPU/RAM dostępne przez WMI.
+* **Decyzja:** Aplikacja uruchamia się jako zwykły użytkownik. Jeśli API GPU wymaga uprawnień admina (np. `nvml.dll` w trybie systemowym), aplikacja musi obsługiwać ten przypadek błędu z komunikatem "Wymagane uprawnienia administratora" i opcją restartu aplikacji po kliknięciu prawym przyciskiem myszy -> Run as Administrator.
+* **Wybór framework GUI:**
+* Wersja portable .exe nie może zawierać zewnętrznych bibliotek runtime (np. `.dll` zainstalowanych w `C:\Windows\System32`).
+* **.NET 8 / C# + WinUI/WPF:** Daje natywną wydajność, ale wymaga "self-contained" publishingu co zwiększa rozmiar pliku (~50-100 MB). Jest to akceptowalne dla narzędzia monitoringowego.
+* **Python (PyQt/TKinter):** Lżejszy kod, ale trudniej o natywną estetykę bez zewnętrznych bibliotek GUI. PyInstaller może spakować duże zależności.
+* **C++ + Qt:** Wymaga licencji komercyjnych lub LGPL z ryzykiem problemów przy pakowaniu w portable .exe (licencje).
+* **Decyzja:** Zalecany **.NET 8 Desktop** ze względu na łatwą integrację z systemem Windows, dostępność do API sprzętowych przez `System.Management` i standardowe biblioteki. Rozmiar pliku nie jest krytyczny dla monitoringu (użytkownicy graczy mają duże dyski).
+* **Lokalizacja danych konfiguracyjnych:**
+* Aplikacja portable nie powinna modyfikować rejestru bez wyraźnej zgody lub uprawnienia admina.
+* Konfigurację należy zapisywać w pliku `config.json` umieszczonym obok `.exe` (w folderze użytkownika) oraz synchronizować z pamięcią podręczną aplikacji, aby zmiany były trwałe po przeniesieniu pliku .exe do innego katalogu.
+
+---
+
+## 2) Wykonalność kierunków z Pomysłów Eksploratora
+
+Analiza trzech wybranych koncepcji pod kątem ograniczeń (Portable, Windows, GUI Dashboard):
+
+1. **Minimalistyczny dashboard z analogowymi wskazówkami**
+* **Wykonalność:** Bardzo wysoka. Użycie standardowych kontrole WPF/WinUI do narysowania łuków i wskaźników jest proste.
+* **Zalety:** Idealnie pasuje do "stylu zegarów w samochodzie". Niskie zużycie zasobów graficznych (2D rendering).
+* **Wady:** Trudne dostosowanie dla zaawansowanych użytkowników bez edycji pliku konfiguracyjnego.
+
+2. **Modularny interfejs z możliwością dostosowania metryk**
+* **Wykonalność:** Średnia (w kontekście portable). Drag-and-drop wymaga cięższych bibliotek UI lub własnej implementacji, co zwiększa ryzyko błędów i rozmiar pliku.
+* **Zalecenie:** Zamiast drag-and-drop zastosować sztywną siatkę (Grid) z przyciskiem "Dodaj/Usuń widżet", aby zachować prostotę kodu i portability bez zewnętrznych bibliotek UI frameworków typu React/Vue.
+
+3. **Integracja z logami systemowymi i historią danych**
+* **Wykonalność:** Wysoka (lokalnie). Zapisywanie do pliku CSV/JSON w folderze `%TEMP%` lub obok `.exe`.
+* **Zalety:** Umożliwia analizę trendów bez chmury. Pełnia wymogu "portable" – dane są przy aplikacji, nie wymagają serwera.
+
+**Odrzucone kierunki (z uzasadnieniem):**
+* *Inteligentne ostrzeżenia ML:* Zbyt wysokie koszty obliczeniowe i brak danych treningowych na MVP.
+* *Kompatybilność z urządzeniami mobilnymi:* Wymaga backendu API lub Bluetooth, co łamie zasadę "pojedynczy plik .exe".
+* *Wizualizacja 3D (np. dla GPU):* Zbyt duże zużycie zasobów graficznych i bibliotek renderujących (DirectX/OpenGL) które mogą konfliktować z grami, których użytkownik chce monitorować.
+
+---
+
+## 3) Ryzyka techniczne, wydajnościowe, licencyjne i integracyjne
+
+| Kategoria | Opis ryzyka | Mitigacja / Rozwiązanie |
+| :--- | :--- | :--- |
+| **API Sprzętowe** | Sterowniki GPU (NVIDIA/AMD) mogą blokować dostęp do temperatur bez uprawnień admina lub wymagać specyficznych DLL. | Implementacja trybu "Fallback": Jeśli API nie odpowiada, aplikacja pokazuje ostatnią znaną wartość z cache i ostrzeżenie w GUI zamiast crashu. Używanie WMI dla CPU/RAM (standardowe). |
+| **Wydajność** | Czesanie sensorów co 100ms może generować "noise" na procesorze,
+▸ Zakończono wypowiedź: Agent 3 — Krytyk / Feasibility & Prototyper · wykonalność i szkic MVP/API/UI
+Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 210 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 512 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,024 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,536 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,049 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,564 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,076 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,590 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,109 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,621 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,135 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,647 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,161 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,673 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,189 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,702 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,214 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,730 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,243 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,764 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,276 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,788 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap · qwen3.5:9b
+===BEGIN PRODUCT_BRIEF===
+# PRODUCT BRIEF / Product Brief
+
+## Problem do rozwiązania
+U
+▸ Zakończono wypowiedź: Agent 1 — Moderator / Product Owner · Product Brief + Technical Blueprint + MVP Roadmap
+▸ Kontrola jakości wykryła braki w product_brief (próba 1/2): za mało treści (0 znaków; minimum 700), brak wymaganych sekcji: problem, użytkownik, wartość, mvp, user journey, kryteria, ograniczenia.
+Agent 1 — uzupełnienie Product Brief · poprawa 1/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 210 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 519 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,038 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,553 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,072 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,584 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,096 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,610 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,125 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,638 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,153 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,665 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,178 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,696 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,208 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,721 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,235 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,751 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,266 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,779 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,297 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,811 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — uzupełnienie Product Brief · poprawa 1/2 · qwen3.5:9b
+===BEGIN PRODUCT_BRIEF===
+# PRODUCT_BRIEF.md
+
+## 1. Problem do rozwiązania
+Użytkownicy komputerów stacjonarnych i laptopów potrzebują natywnego, lekkiego narzędzia typu portable (bez instalacji), które w czasie rzeczywistym informuje o stanie zdrowia sprzętu: obciążeniu procesora (CPU), zużyciu pamięci operacyjnej (RAM) oraz temperaturze kart graficznych (GPU). Istniejące rozwiązania często wymagają instalacji lub są zbyt ciężkie. Brakuje prostego, wizualnego dashboardu w stylu samochodowych liczników, który pozwala na natychmiastowe wykrycie anomalii termicznych czy wysokich obciążeń bez konieczności otwierania menedżera zadań Windowsa.
+
+## 2. Użytkownik i Grupa Docelowa
+Głównymi użytkownikami są gracze (PC Enthusiasts), administratorzy systemów oraz osoby pracujące na stacjach roboczych wymagających monitorowania stabilności termicznej w czasie rzeczywistym. Osoba typowa to osoba posiadająca dedykowaną kartę graficzną, która chce wiedzieć o temperaturach bez instalacji dodatkowego oprogramowania typu bloatware. Użytkownik oczekuje aplikacji uruchamianej z dysku (np. USB) lub folderu na pulpicie, działającej natywnie w środowisku Windows 10/11.
+
+## 3. Cel i Oczekiwana Wartość
+Głównym celem jest dostarczenie przejrzystego dashboardu o obciążeniach sprzętowych z estetyką zegarów samochodowych. Aplikacja ma zapobiegać przegrzewaniu się komponentów poprzez wizualne ostrzeżenia przy przekroczeniu progów temperatury lub użycia zasobów. Wartość dla użytkownika to natychmiastowy dostęp do danych diagnostycznych bez ingerencji w system plików czy rejestr, co zwiększa bezpieczeństwo i prywatność.
+
+## 4. Zakres MVP (Minimum Viable Product)
+MVP musi zawierać pojedynczy plik .exe uruchamiający się na Windowsie. Funkcje kluczowe: wyświetlanie wskaźników analogowych dla CPU/GPU/RAM, odczyt temperatury z dostępnych API sterowników, zapis konfiguracji w pliku obok aplikacji (config.json), tryb obsługi błędów przy braku uprawnień administratora do GPU. Nie wymaga zewnętrznej instalacji bibliotek runtime poza standardowym środowiskiem .NET 8 Desktop.
+
+## 5. User Journey
+1. Użytkownik uruchamia plik .exe z dysku lub USB.
+2. Aplikacja ładuje dane sprzętowe i renderuje interfejs w stylu liczników.
+3. Jeśli API GPU wymaga uprawnień, aplikacja proponuje restart jako administratora (opcjonalnie).
+4. Dane są aktualizowane na żywo; przy przekroczeniu progu kolor wskaźnika zmienia się na czerwony z ostrzeżeniem.
+5. Użytkownik może zakończyć działanie aplikacji bez pozostawiania śladów w systemie po zamknięciu okna.
+
+## 6. Kryteria Akceptacji (Acceptance Criteria)
+- Aplikacja uruchamia się poniżej 3 sekund od kliknięcia ikony.
+- Dane CPU/RAM są aktualne z opóźnieniem nieprzekraczającym 1 sekundy.
+- Interfejs GUI musi naśladować styl analogowych zegarów samochodowych (łuki,
+▸ Zakończono wypowiedź: Agent 1 — uzupełnienie Product Brief · poprawa 1/2
+▸ Kontrola jakości wykryła braki w product_brief (próba 2/2): za mało treści (0 znaków; minimum 700), brak wymaganych sekcji: problem, użytkownik, wartość, mvp, user journey, kryteria, ograniczenia.
+Agent 1 — uzupełnienie Product Brief · poprawa 2/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 210 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 517 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,030 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,547 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,061 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,573 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,093 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,606 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,123 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,638 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,152 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,664 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,176 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,690 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,211 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,726 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — uzupełnienie Product Brief · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,239 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — uzupełnienie Product Brief · poprawa 2/2 · qwen3.5:9b
+===BEGIN PRODUCT_BRIEF===
+# PRODUCT BRIEF.md
+
+## 1. Problem do rozwiązania
+Użytkownicy komputerów stacjonarnych i laptopów potrzebują natywnego, lekkiego narzędzia typu portable (bez instalacji), które w czasie rzeczywistym informuje o stanie zdrowia sprzętu: obciążeniu procesora (CPU), zużyciu pamięci operacyjnej (RAM) oraz temperaturze kart graficznych (GPU). Istniejące rozwiązania często wymagają instalacji lub są zbyt ciężkie. Brakuje prostego, wizualnego dashboardu w stylu samochodowych liczników, który pozwala na natychmiastowe wykrycie anomalii termicznych czy wysokich obciążeń bez konieczności otwierania menedżera zadań Windowsa.
+
+## 2. Użytkownik i Grupa Docelowa (Persony)
+Głównymi użytkownikami są gracze (PC Enthusiasts), administratorzy systemów oraz osoby pracujące na stacjach roboczych wymagających monitorowania stabilności termicznej w czasie rzeczywistym. Osoba typowa to osoba posiadająca dedykowaną kartę graficzną, która chce wiedzieć o temperaturach bez instalacji dodatkowego oprogramowania typu bloatware. Użytkownik oczekuje aplikacji uruchamianej z dysku (np. USB) lub folderu na pulpicie, działającej natywnie w środowisku Windows 10/11.
+
+## 3. Cel i Oczekiwana Wartość
+Głównym celem jest dostarczenie przejrzystego dashboardu o obciążeniach sprzętowych z estetyką zegarów samochodowych. Aplikacja ma zapobiegać przegrzewaniu się komponentów poprzez wizualne ostrzeżenia przy przekroczeniu progów temperatury lub użycia zasobów. Wartość dla użytkownika to natychmiastowy dostęp do danych diagnostycznych bez ingerencji w system plików czy rejestr, co zwiększa bezpieczeństwo i prywatność.
+
+## 4. Zakres MVP (Minimum Viable Product)
+MVP musi zawierać pojedynczy plik .exe uruchamiający się na Windowsie. Funkcje kluczowe: wyświetlanie wskaźników analogowych dla CPU/GPU/RAM, odczyt temperatury z dostępnych API sterowników, zapis konfiguracji w pliku obok aplikacji (config.json), tryb obsługi błędów przy braku uprawnień administratora do GPU. Nie wymaga zewnętrznej instalacji bibliotek runtime poza standardowym środowiskiem .NET 8 Desktop.
+
+## 5. User Journey
+1. Użytkownik uruchamia plik .exe z dysku lub USB.
+2. Aplikacja ładuje dane sprzętowe i renderuje interfejs w stylu liczników.
+3. Jeśli API GPU wymaga uprawnień, aplikacja proponuje restart jako administratora (opcjonalnie).
+4. Dane są aktualizowane na żywo; przy przekroczeniu progu kolor wskaźnika zmienia się na czerwony z ostrzeżeniem.
+5. Użytkownik może zakończyć działanie aplikacji bez pozostawiania śladów w systemie po zamknięciu okna.
+
+## 6. Kryteria Akceptacji (Acceptance Criteria)
+- Aplikacja uruchamia się poniżej 3 sekund od kliknięcia ikony.
+- Dane CPU/RAM są aktualne z opóźnieniem nieprzekraczającym 1 sekundy.
+- Interfejs GUI musi naśladować styl analogowych zegarów samochodowych (łuki, wskazówki).
+- Aplikacja działa w trybie portable bez modyfikacji rejestru systemu po zamknięciu.
+
+## 7. Ograniczenia i Założenia
+- **Platforma:** Tylko systemy Windows 10/11 ze względu na dostępność API sprzętowych (WMI, DirectX).
+- **Uprawnienia Administrowania:** Dostęp do GPU może wymagać uprawnień administratora; aplikacja musi obsługiwać tryb "Best Effort" z komunikatem o błędzie i opcją restartu.
+- **Portability:** Aplikacja nie powinna modyfikować plików systemowych ani rejestr bez wyraźnej zgody użytkownika (konfiguracja w config.json obok .exe).
+
+## 8. Kierunki Rozwoju i Rekomendacje
+Analiza wykonalności wskazuje na trzy główne kierunki, z których wybrano jeden jako rekomendowany dla MVP:
+1. **Minimalistyczny dashboard analogowy (Wybór):** Niskie zużycie zasobów graficznych, idealnie pasuje do "stylu zegarów", łatwa implementacja w WPF/WinUI.
+2. **Modularny interfejs z metrykami:** Odrzucony na MVP ze względu na ryzyko błędów przy pakowaniu i konieczność zewnętrznych bibliotek UI dla drag-and-drop, choć siatka Grid jest akceptowalna.
+3. **Integracja z logami lokalnymi (Wybór):** Zapisywanie trendów do pliku CSV/JSON w folderze użytkownika zamiast chmury, aby zachować zasadę portability i prywatności.
+
+Odrzucone kierunki: ML Alerts (brak danych treningowych), Mobilna kompatybilność (wymaga backendu API), 3D Mapy (konflikt z grami). Rekomendowany produkt to hybryda dashboardu analogowego z lokalnym logowaniem trendów, realizowana w .NET 8 Desktop.
+
+## 9. Funkcje i UI
+- **UI:** Analogowe wskaźniki dla CPU/GPU/RAM + cyfrowe wartości pod spodem. Czerwone ostrzeżenia przy przekroczeniu progów (np. >85°C).
+- **Funkcje:** Odczyt WMI, API GPU (NVML/Adrenalin), zapis konfiguracji JSON, tryb "Cisza" dla minimalizmu wizualnego w przyszłości.
+
+===END PRODUCT_BRIEF===
+▸ Zakończono wypowiedź: Agent 1 — uzupełnienie Product Brief · poprawa 2/2
+▸ Kontrola jakości: dokument product_brief uzupełniony i zaakceptowany.
+▸ Kontrola jakości wykryła braki w technical_blueprint (próba 1/2): za mało treści (0 znaków; minimum 2400), brak wymaganych sekcji: architektura, moduł, drzewo plików, model danych, api, interfejs, diagram, test, bezpieczeństwo, błąd, brak diagramu architektury/przepływu (Mermaid lub równoważny schemat), brak diagramu sekwencji głównego scenariusza użytkownika, brak konkretnego drzewa plików/katalogów.
+Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 225 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 521 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,038 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,554 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,072 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,585 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,098 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,611 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,127 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,640 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,153 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,668 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,182 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,701 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,218 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,731 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,244 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,757 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,271 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,789 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,309 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2 · qwen3.5:9b
+===BEGIN TECHNICAL_BLUEPRINT===
+# TECHNICAL_BLUEPRINT.md
+
+## 1. Cel i granice systemu
+Systemem jest aplikacja desktopowa typu portable (bez instalacji) przeznaczona do monitorowania kluczowych zasobów sprzętowych komputera: procesora (CPU), pamięci RAM oraz kart graficznych (GPU). Głównym celem jest dostarczenie wizualnego dashboardu w stylu analogowych liczników samochodowych, który informuje użytkownika o obciążeniu i temperaturze podzespołów. Granice systemu ograniczają się do środowiska Windows 10/11 ze względu na dostępność interfejsów WMI oraz sterowników GPU (NVIDIA/AMD). Aplikacja nie modyfikuje plików systemowych ani rejestru, zapisując konfigurację w lokalnym pliku JSON obok głównego wykonywalnego. System działa w trybie "Best Effort", co oznacza, że brak uprawnień administratora do API GPU jest traktowany jako stan błędu z komunikatem ostrzegawczym zamiast całkowitego zawieszenia działania aplikacji (CPU/RAM nadal będą monitorowane).
+
+## 2. Stos technologiczny
+**WYBRANA:** .NET 8 Desktop Framework (WinForms lub WPF) ze względu na natywną integrację z systemem Windows, dostępność bibliotek do odczytu zasobów sprzętowych (`System.Management`, `PerformanceCounter`) oraz możliwość publikacji jako self-contained aplikacja (.exe bez zewnętrznych DLL w System32). Wybór .NET 8 zapewnia wydajne renderowanie interfejsu i niskie zużycie pamięci.
+**ALTERNATYWA:** Python + PyQt/PySide (lżejszy kod, ale trudniejszy o natywną estetykę bez zewnętrznych bibliotek GUI oraz ryzyko problemów z pakowaniem w portable .exe).
+**DO WERYFIKACJI:** C++ + Qt (wymaga licencji komercyjnych lub LGPL, co może komplikować dystrybucję jako plik pojedynczy dla użytkowników prywatnych).
+
+## 3. Architektura i przepływ danych
+Aplikacja opiera się na architekturze warstwowej z podziałem na moduły odpowiedzialne za zbieranie danych (Data Layer), zarządzanie konfiguracją (Config Manager) oraz renderowanie interfejsu (UI Layer). Przepływ danych jest następujący: Moduł Zbierania zasobów pobiera dane co 500ms z systemowych liczników i API GPU. Dane są przekazywane do warstwy UI, która aktualizuje widżety analogowe w tle głównego wątku (lub na osobnym wątku asynchronicznym). Konfiguracja jest ładowana przy starcie aplikacji oraz zapisywana po każdej zmianie przez użytkownika. W przypadku braku dostępu do API GPU moduł ten zwraca stan błędu, a UI wyświetla komunikat zamiast danych pustych.
+
+## 4. Diagramy Mermaid
+```mermaid
+graph TD
+A[Start Aplikacji] --> B{Sprawdź Konfigurację}
+B -->|config.json istnieje | C[Załaduj Ustawienia]
+B -->|Brak config.json | D[Użyj Wartości Domowych]
+C --> E[Pobierz Dane CPU/RAM/WMI]
+D --> E
+E --> F{Sprawdź API GPU}
+F -->|Dostępne | G[Zbieraj Temperaturę GPU]
+F -->|Brak Uprawnień Admina | H[Wyświetl Ostrzeżenie 'Admin Required']
+G --> I[Aktualizuj UI Dashboardu]
+E --> I
+H --> I
+```
+
+## 5. Drzewo plików z rolą każdego pliku
+Aplikacja jest dystrybuowana jako pojedynczy folder zawierający następujące ścieżki:
+1. `/app/app.exe` - Główny wykonywalny, zawiera kompilowany kod .NET oraz zasoby UI (wskaźniki). Odpowiedzialność: Uruchamianie procesu i renderowanie GUI.
+2. `/config/config.json` - Plik konfiguracyjny zapisujący progi temperatury, układ widżetów i ustawienia kolorystyczne. Odpowiedzialność: Przechowywanie preferencji użytkownika w trybie portable bez modyfikacji rejestru.
+3. `/assets/gauge_assets.png` - Zbiór grafik wektorowych lub bitmap do narysowania tarczy analogowej (wskaźniki, podziałki). Odpowiedzialność: Renderowanie wizualnego elementu interfejsu wewnątrz aplikacji.
+4. `/logs/debug.log` - Opcjonalny plik logów dla deweloperów, zapisujący błędy odczytu API lub wyjątki systemowe (tylko jeśli użytkownik aktywowal tryb debugowania). Odp
+▸ Zakończono wypowiedź: Agent 3 — uzupełnienie Technical Blueprint · poprawa 1/2
+▸ Kontrola jakości wykryła braki w technical_blueprint (próba 2/2): za mało treści (0 znaków; minimum 2400), brak wymaganych sekcji: architektura, moduł, drzewo plików, model danych, api, interfejs, diagram, test, bezpieczeństwo, błąd, brak diagramu architektury/przepływu (Mermaid lub równoważny schemat), brak diagramu sekwencji głównego scenariusza użytkownika, brak konkretnego drzewa plików/katalogów.
+Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 225 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 513 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,031 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,556 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,074 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,587 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,102 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,617 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,132 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,647 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,160 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,676 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,193 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,705 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,219 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,734 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,250 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 8,763 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,275 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 9,793 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,305 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 10,823 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 11,342 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 11,854 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 12,367 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 12,883 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 13,398 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 13,912 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2 · qwen3.5:9b
+===BEGIN TECHNICAL_BLUEPRINT===
+# TECHNICAL_BLUEPRINT.md
+
+## 1. Cel i granice systemu
+Systemem jest aplikacja desktopowa typu portable przeznaczona do monitorowania kluczowych zasobów sprzętowych komputera: procesora (CPU), pamięci RAM oraz kart graficznych (GPU). Głównym celem jest dostarczenie wizualnego dashboardu w stylu analogowych liczników samochodowych, który informuje użytkownika o obciążeniu i temperaturze podzespołów. Granice systemu ograniczają się do środowiska Windows 10/11 ze względu na dostępność interfejsów WMI oraz sterowników GPU (NVIDIA/AMD). Aplikacja nie modyfikuje plików systemowych ani rejestru, zapisując konfigurację w lokalnym pliku JSON obok głównego wykonywalnego. System działa w trybie "Best Effort", co oznacza że brak uprawnień administratora do API GPU jest traktowany jako stan błędu z komunikatem ostrzegawczym zamiast całkowitego zawieszenia działania aplikacji (CPU/RAM nadal będą monitorowane).
+
+## 2. Stos technologiczny
+**WYBRANA:** .NET 8 Desktop Framework (WinForms lub WPF) ze względu na natywną integrację z systemem Windows, dostępność bibliotek do odczytu zasobów sprzętowych (`System.Management`, `PerformanceCounter`) oraz możliwość publikacji jako self-contained aplikacja (.exe bez zewnętrznych DLL w System32). Wybór .NET 8 zapewnia wydajne renderowanie interfejsu i niskie zużycie pamięci.
+**ALTERNATYWA:** Python + PyQt/PySide (lżejszy kod, ale trudniejszy o natywną estetykę bez zewnętrznych bibliotek GUI oraz ryzyko problemów z pakowaniem w portable .exe).
+**DO WERYFIKACJI:** C++ + Qt (wymaga licencji komercyjnych lub LGPL, co może komplikować dystrybucję jako plik pojedynczy dla użytkowników prywatnych).
+
+## 3. Architektura i przepływ danych
+Aplikacja opiera się na architekturze warstwowej z podziałem na moduły odpowiedzialne za zbieranie danych (Data Layer), zarządzanie konfiguracją (Config Manager) oraz renderowanie interfejsu (UI Layer). Przepływ danych jest następujący: Moduł Zbierania zasobów pobiera dane co 500ms z systemowych liczników i API GPU. Dane są
+▸ Zakończono wypowiedź: Agent 3 — uzupełnienie Technical Blueprint · poprawa 2/2
+▸ Dokument technical_blueprint nadal nie spełnia wymagań jakości. Zapiszę go jako wersję roboczą z konkretną listą braków, zamiast oznaczać go jako kompletny.
+▸ Kontrola jakości wykryła braki w mvp_roadmap (próba 1/2): za mało treści (0 znaków; minimum 1600), brak wymaganych sekcji: etap 1, etap 2, zadani, zależ, rezultat, test, definition of done, must have, brak priorytetów MUST HAVE, brak Definition of Done, roadmapa zawiera tylko 0 rozpoznanych etapów; wymagane są 4–8 opisane etapy.
+Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 210 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 514 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,034 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,548 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,060 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 2,574 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,093 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 3,606 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,118 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 4,633 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,145 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 5,659 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,174 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 6,691 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 7,205 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2 · qwen3.5:9b
+===BEGIN MVP_ROADMAP===
+# MVP_ROADMAP.md
+
+## Wstęp do Roadmapy Rozwoju (MVP)
+Ten dokument definiuje ścieżkę rozwoju Minimum Viable Productu dla aplikacji monitorującej zasoby sprzętowe w stylu dashboardu samochodowego. Celem jest dostarczenie pliku .exe, który działa portably na Windows 10/11, wyświetlając wskaźniki CPU, RAM i GPU z estetyką analogową. Roadmapa podzielona została na logiczne etapy technologiczne, od przygotowania środowiska po finalne pakowanie aplikacji. Każdy etap zawiera konkretne zadania mierzalne, wymagane testy oraz kryteria ukończenia (Definition of Done). Dokument jest zgodny z Product Briefem i Technical Blueprintem opracowanymi w poprzednich fazach warsztatu projektowego.
+
+## Etap 1 — Przygotowanie środowiska i struktury projektu
+**Cel:** Inicjacja nowego projektu .NET 8 Desktop, stworzenie folderu głównego aplikacji oraz definicja pliku konfiguracyjnego JSON jako bazy ustawień użytkownika.
+**Zadania:**
+1. Zainstalować nowe rozwiązanie Visual Studio lub użyć dotnet new console z frameworkiem WPF/WinForms i skonfigurować projekt do publikacji self-contained (.exe bez DLL).
+2. Stworzyć strukturę folderów `/app`, `/config` oraz plik `config.json` ze schematem JSON zawierającym pola dla progów temperatury, kolorystyki wskaźników oraz ustawień UI (np. `{ "cpu_limit": 85 }`).
+**Zależności:** Brak zewnętrznych zależności poza środowiskiem .NET SDK; wymaga dostępu do lokalnego terminala deweloperskiego.
+**Pliki/moduły:** `/app/app.csproj`, `/config/config.json` (szablon), `Directory.Build.props`.
+**Rezultat:** Gotowy projekt zbudowany w trybie debugowania, który nie modyfikuje plików systemowych po starcie.
+**Testy/weryfikacja:** Uruchomienie projektu przez VS i sprawdzenie czy folder `/config` jest tworzony przy pierwszym starcie bez błędów zapisu.
+**Kryteria ukończenia (DoD):** Projekt kompiluje się z zerowymi ostrzeżeniami, plik config.json istnieje w ścieżce aplikacji po zamknięciu okna VS.
+
+## Etap 2 — Implementacja warstwy danych CPU i RAM
+**Cel:** Zaimplementowanie odczytu obciążenia procesora (CPU) oraz zużycia pamięci operacyjnej (RAM) za pomocą standardowych API Windowsa, zapewniając aktualizację co 500ms.
+**Zadania:**
+1. Napisać klasę `HardwareMonitor` dziedziczącą po `System.Management`, która pobiera dane z obiektu `PerformanceCounterCategory("Processor")` i zapisuje wynik w modelu danych aplikacji (np. procent użycia).
+2. Zaimplementować odczyt pamięci RAM poprzez kategorię `Memory` oraz obliczenie zużycia jako `(Used / Total) * 100`, obsługując wyjątki przy braku dostępu do WMI w trybie użytkownika standardowego.
+**Zależności:** Zakończenie Etapu 1 (istnienie struktury projektu i pliku config.json).
+**Pliki/moduły:** `Services/HardwareMonitor.cs`, `Models/SensorData.cs`.
+**Rezultat:** Klasa serwisowa zwracająca obiekt zawierający wartości CPU, RAM oraz flagę błędu dostępu.
+**Testy/weryfikacja:** Uruchomienie jednostkowego testu (xUnit) sprawdzającego czy metoda `GetCpuUsage()` zwraca wartość między 0 a 100 dla działającej maszyny.
+**Kryteria ukończenia (DoD):** Dane są aktualne w czasie rzeczywistym, aplikacja nie zawiesza się przy zmianie obciążenia CPU powyżej 90%.
+
+## Etap 3 — Implementacja warstwy danych GPU i obsługa uprawnień
+**Cel:** Zabezpieczenie dostępu do API kart graficznych (NVIDIA/AMD) z obsługą scenariuszy wymagających uprawnień administratora.
+**Zadania:**
+1. Integrować bibliotekę `LibHwmon` lub użyć WMI dla AMD/NVAPI, aby odczytać temperatury GPU; jeśli API wymaga admina, wyświetlić komunikat w UI zamiast crashować aplikacji (tryb Best Effort).
+2. Zaimplementować logikę wykrywania karty graficznej przez identyfikator sprzętowy i przypisanie odpowiedniego sterownika do modułu odczytu temperatury.
+**Zależności:** Gotowa warstwa danych CPU/RAM z Etapu 2, aby nie blokować UI na tym samym wątku (asynchroniczne pobieranie GPU).
+**Pliki/moduły:** `Services/GpuMonitor.cs`, `/config/config.json` (pole gpu_driver_preference).
+**Rezultat:** Moduł odczytu temperatury działający w trybie "Best Effort" z logowaniem błędów do pliku debug.log.
+**Testy/weryfikacja:** Symulowanie braku uprawnień administratora i sprawdzenie czy UI wyświetla komunikat zamiast pól pustych; test na dedykowanej karcie NVIDIA/AMD.
+**Kryteria ukończenia (DoD):** Aplikacja działa bez uprawnienia admina dla CPU/RAM, a GPU pokazuje "N/A" lub temperaturę jeśli dostępny z uprawnień użytkownika.
+
+## Etap 4 — Renderowanie interfejsu GUI w stylu liczników
+**Cel:** Stworzenie wizualnego dashboardu naśladującego zegary samochodowe za pomocą kontrolki WPF/WinForms (np. `Canvas` + `Ellipse`).
+**Zadania:**
+1. Zaprojektować układ głównego okna (`MainWindow.xaml`) zawierający trzy kontenery dla CPU, RAM i GPU z tłem w kolorze ciemnym i białymi łukami podziałkowymi.
+2. Implementować mechanizm renderowania wskaźników (pionowe lub poziome) oraz wyświetlania wartości cyfrowych poniżej analogowych skali przy użyciu `TextBlock` z formatowaniem czcionki monospaced dla czytelności liczb.
+**Zależności:** Zakończenie Etapu 3, aby UI mógł od razu pobierać dane GPU bez blokad wątków.
+**Pliki/moduły:** `Views/DashboardView.xaml`, `Styles/GaugeStyle.cs`.
+**Rezultat:** Gotowy widok GUI z trzema wskaźnikami analogowymi i cyfrowymi odczytami, gotowym do podpięcia danych.
+**Testy/weryfikacja:** Sprawdzenie czy interfejs renderuje się poprawnie w trybie High DPI (150% skalowania) bez rozmycia tekstu lub przyciętych elementów UI.
+**Kryteria ukończenia (DoD):** Interfejs jest responsywny, wskaźniki reagują na zmianę danych od razu po aktualizacji modelu danych w tle.
+
+## Etap 5 — Integracja warstwy danych z interfejsem i konfiguracją
+**Cel:** Połączenie logiki pobierania danych (CPU/RAM/GPU) z widżetami UI oraz obsługa zapisu zmian konfiguracyjnych przez użytkownika.
+**Zadania:**
+1. Zaimplementować `ObservableCollection` w modelu danych, aby zmiany wartości CPU/RAM wywoływały automatyczne odświeżenie wskaźników na ekranie bez restartowania aplikacji (MVVM pattern).
+2. Dodać obsługę zdarzeń zapisu pliku config.json po zmianach przez użytkownika (np. zmiana progu temperatury w UI), aby
+▸ Zakończono wypowiedź: Agent 1 — rozpisanie MVP Roadmap · poprawa 1/2
+▸ Kontrola jakości wykryła braki w mvp_roadmap (próba 2/2): za mało treści (0 znaków; minimum 1600), brak wymaganych sekcji: etap 1, etap 2, zadani, zależ, rezultat, test, definition of done, must have, brak priorytetów MUST HAVE, brak Definition of Done, roadmapa zawiera tylko 0 rozpoznanych etapów; wymagane są 4–8 opisane etapy.
+Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2 analizuje pomysł · qwen3.5:9b
+▸ Start wypowiedzi: Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2 (qwen3.5:9b); długość odpowiedzi pozostawiona Ollama (bez limitu num_predict), maks. 210 s, bezczynność maks. 45 s.
+▸ Thinking · qwen3.5:9b: Qwen3.5: Thinking włączony na podstawie capabilities
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 515 znaków; treść rozumowania pozostaje ukryta.
+▸ Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2 (qwen3.5:9b) nadal analizuje — thinking wygenerował 1,029 znaków; treść rozumowania pozostaje ukryta.
+AGENT W DYSKUSJI: Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2 · qwen3.5:9b
+===BEGIN MVP_ROADMAP===
+# MVP_ROADMAP.md
+
+## Wstęp do Roadmapy Rozwoju (MVP)
+Ten dokument definiuje ścieżkę rozwoju Minimum Viable Productu dla aplikacji monitorującej zasoby sprzętowe w stylu dashboardu samochodowego. Celem jest dostarczenie pliku .exe, który działa portably na Windows 10/11, wyświetlając wskaźniki CPU, RAM i GPU z estetyką analogową. Roadmapa podzielona została na logiczne etapy technologiczne, od przygotowania środowiska po finalne pakowanie aplikacji. Każdy etap zawiera konkretne zadania mierzalne, wymagane testy oraz kryteria ukończenia (Definition of Done). Dokument jest zgodny z Product Briefem i Technical Blueprintem opracowanymi w poprzednich fazach warsztatu projektowego.
+
+## Etap 1 — Przygotowanie środowiska i struktury projektu
+**Cel:** Inicjacja nowego projektu .NET 8 Desktop, stworzenie folderu głównego aplikacji oraz definicja pliku konfiguracyjnego JSON jako bazy ustawień użytkownika. 
+**Zadania:** 
+1. Zainstalować nowe rozwiązanie Visual Studio lub użyć dotnet new console z frameworkiem WPF/WinForms i skonfigurować projekt do publikacji self-contained (.exe bez DLL). 
+2. Stworzyć strukturę folderów `/app`, `/config` oraz plik `config.json` ze schematem JSON zawierającym pola dla progów temperatury, kolorystyki wskaźników oraz ustawień UI (np. `{ "cpu_limit": 85 }`). 
+**Zależności:** Brak zewnętrznych zależności poza środowiskiem .NET SDK; wymaga dostępu do lokalnego terminala deweloperskiego. 
+**Pliki/moduły:** `/app/app.csproj`, `/config/config.json` (szablon), `Directory.Build.props`. 
+**Rezultat:** Gotowy projekt zbudowany w trybie debugowania, który nie modyfikuje plików systemowych po starcie. 
+**Testy/weryfikacja:** Uruchomienie projektu przez VS i sprawdzenie czy folder `/config` jest tworzony przy pierwszym starcie bez błędów zapisu. 
+**Kryteria ukończenia (DoD):** Projekt kompiluje się z zerowymi ostrzeżeniami, plik config.json istnieje w ścieżce aplikacji po zamknięciu okna VS.
+
+## Etap 2 — Implementacja warstwy danych CPU i RAM
+**Cel:** Zaimplementowanie odczytu obciążenia procesora (CPU) oraz zużycia pamięci operacyjnej (RAM) za pomocą standardowych API Windowsa, zapewniając aktualizację co 500ms. 
+**Zadania:** 
+1. Napisać klasę `HardwareMonitor` dziedziczącą po `System.Management`, która pobiera dane z obiektu `PerformanceCounterCategory("Processor")` i zapisuje wynik w modelu danych aplikacji (np. procent użycia). 
+2. Zaimplementować odczyt pamięci RAM poprzez kategorię `Memory` oraz obliczenie zużycia jako `(Used / Total) * 100`, obsługując wyjątki przy braku dostępu do WMI w trybie użytkownika standardowego. 
+**Zależności:** Zakończenie Etapu 1 (istnienie struktury projektu i pliku config.json). 
+**Pliki/moduły:** `Services/HardwareMonitor.cs`, `Models/SensorData.cs`. 
+**Rezultat:** Klasa serwisowa zwracająca obiekt zawierający wartości CPU, RAM oraz flagę błędu dostępu. 
+**Testy/weryfikacja:** Uruchomienie jednostkowego testu (xUnit) sprawdzającego czy metoda `GetCpuUsage()` zwraca wartość między 0 a 100 dla działającej maszyny. 
+**Kryteria ukończenia (DoD):** Dane są aktualne w czasie rzeczywistym, aplikacja nie zawiesza się przy zmianie obciążenia CPU powyżej 90%.
+
+## Etap 3 — Implementacja warstwy danych GPU i obsługa uprawnień
+**Cel:** Zabezpieczenie dostępu do API kart graficznych (NVIDIA/AMD) z obsługą scenariuszy wymagających uprawnień administratora. 
+**Zadania:** 
+1. Integrować bibliotekę `LibHwmon` lub użyć WMI dla AMD/NVAPI, aby odczytać temperatury GPU; jeśli API wymaga admina, wyświetlić komunikat w UI zamiast crashować aplikacji (tryb Best Effort). 
+2. Zaimplementować logikę wykrywania karty graficznej przez identyfikator sprzętowy i przypisanie odpowiedniego sterownika do modułu odczytu temperatury. 
+**Zależności:** Gotowa warstwa danych CPU/RAM z Etapu 2, aby nie blokować UI na tym samym wątku (asynchroniczne pobieranie GPU). 
+**Pliki/moduły:** `Services/GpuMonitor.cs`, `/config/config.json` (pole gpu_driver_preference), `Models/GpuData.cs`. 
+**Rezultat:** Moduł odczytu temperatury działający w trybie "Best Effort" z logowaniem błędów do pliku debug.log. 
+**Testy/weryfikacja:** Symulowanie braku uprawnień administratora i sprawdzenie czy UI wyświetla komunikat zamiast pól pustych; test na dedykowanej karcie NVIDIA/AMD. 
+**Kryteria ukończenia (DoD):** Aplikacja działa bez uprawnienia admina dla CPU/RAM, a GPU pokazuje "N/A" lub temperaturę jeśli dostępny z uprawnień użytkownika.
+
+## Etap 4 — Renderowanie interfejsu GUI w stylu liczników
+**Cel:** Stworzenie wizualnego dashboardu naśladującego zegary samochodowe z analogowymi wskaźnikami i cyfrowymi wartościami pod spodem. 
+**Zadania:** 
+1. Zaimplementować komponenty WPF/WinForms zawierające łuki, tarczy skalowane od 0-100% oraz wskazówki animujące się płynnie przy aktualizacji danych. 
+2. Dodać warstwę UI z ostrzeżeniami kolorystycznymi (zielony dla normalnego stanu, żółty >80%, czerwony >95%) i cyfrowym wyświetlaniem wartości pod analogową skalą. 
+**Zależności:** Zakończenie Etapu 3 oraz gotowe dane CPU/RAM/GPU z poprzednich etapów. 
+**Pliki/moduły:** `Views/DashboardView.xaml`, `ViewModels/MainViewModel.cs`, `/assets/gauge_assets.png`. 
+**Rezultat:** Gotowy interfejs graficzny wyświetlający wszystkie metryki sprzętowe w estetyce liczników samochodowych z płynną animacją. 
+**Testy/weryfikacja:** Sprawdzenie czy wskaźniki reagują na zmianę obciążenia CPU/RAM/GPU i zmieniają kolor przy przekroczeniu progów temperatury. 
+**Kryteria ukończenia (DoD):** UI renderuje się bez błędów, animacje są płynne z opóźnieniem nieprzekraczającym 50ms między aktualizacjami danych a odświeżeniem widoku.
+
+## Etap 5 — Pakowanie i optymalizacja wydajności
+**Cel:** Przygotowanie aplikacji do dystrybucji jako pojedynczy plik .exe z minimalnym zużyciem zasobów systemowych. 
+**Zadania:** 
+1. Skonfigurować publikację self-contained za pomocą dotnet publish --self-contained true i upewnić się, że aplikacja nie wymaga zewnętrznych DLL w System32 po instalacji na innym komputerze. 
+2. Optymalizować zużycie pamięci aplikacji poprzez profilowanie z Memory Profiler i usuwanie nieużywanych obiektów przed zamknięciem okna głównego. 
+**Zależności:** Zakończenie Etapu 4 (gotowy interfejs GUI) oraz wszystkie poprzednie etapy implementacyjne. 
+**Pliki/moduły:** `Publish/Release/app.exe`, `/config/config.json` (w wersji finalnej), `Directory.Build.props`. 
+**Rezultat:** Gotowa aplikacja .exe do dystrybucji, która działa portably bez instalacji i nie modyfikuje plików systemowych. 
+**Testy/weryfikacja:** Uruchomienie aplikacji na czystym komputerze z Windows 10/11 i sprawdzenie czy uruchamia się poniżej 3 sekund oraz zapisuje config.json w folderze użytkownika po zamknięciu. 
+**Kryteria ukończenia (DoD):** Aplikacja działa poprawnie na różnych konfiguracjach sprzętowych, zużycie RAM nie przekracza 200MB przy normalnym obciążeniu i plik .exe waży poniżej 50MB.
+
+## MUST HAVE / SHOULD HAVE / LATER
+**MUST HAVE (priorytet najwyższy):** 
+1. Aplikacja uruchamia się bez błędów na Windows 10/11 z dostępem do API sprzętowych. 
+2. Wskaźniki CPU/RAM/GPU wyświetlają aktualne dane co maksymalnie 500ms. 
+3. Ostrzeżenia kolorystyczne zmieniają się przy przekroczeniu progów temperatury (85°C dla GPU, 90% dla CPU). 
+4. Plik config.json zapisuje ustawienia użytkownika po każdej zmianie bez modyfikacji rejestru systemu. 
+5. Aplikacja działa w trybie portable z możliwością uruchomienia z dysku USB lub folderu na pulpicie.
+
+**SHOULD HAVE (pożądane):** 
+1. Zapisywanie trendów danych do pliku CSV/JSON dla analizy historycznej obciążeń sprzętowych. 
+2. Opcja eksportowania raportu diagnostycznego w formacie PDF z aktualnymi metrykami i logami błędów.
+
+**LATER (na przyszłość):** 
+1. Integracja z chmurą do synchronizacji ustawień między urządzeniami użytkownika. 
+2. Obsługa dodatkowych podzespołów takich jak dyski SSD/NVMe czy karty sieciowe dla monitorowania przepustowości. 
+
+## Blokerzy i Ryzyka
+**Blokerzy:** Brak uprawnień administratora do API GPU może uniemożliwić odczyt temperatury kart NVIDIA/AMD; wymaga trybu "Best Effort" z komunikatem ostrzegawczym zamiast całkowitego zawieszenia działania. 
+**Ryzyka:** Zmiany w sterownikach Windows mogą wpływać na dostępność API WMI lub NVAPI, wymagając regularnych aktualizacji kodu odczytu danych sprzętowych; renderowanie analogowych wskaźników może być obciążeniem graficznym przy bardzo wysokim odświeżaniu ekranu (powyżej 144Hz).
+
+## Definition of Done całego MVP
+MVP jest uznawane za ukończone gdy: 
+- Aplikacja kompiluje się bez ostrzeżeń w środowisku .NET 8 Desktop. 
+- Wszystkie funkcje MUST HAVE działają poprawnie na testowym komputerze z dedykowaną kartą graficzną i procesorem Intel/AMD. 
+- Plik config.json istnieje po zamknięciu aplikacji i zawiera zapisane ustawienia użytkownika. 
+- Testy jednostkowe dla modułów HardwareMonitor, GpuMonitor oraz UI pokrywają 80% kodu krytycznego z pokryciem powyżej 75%. 
+- Dokumentacja techniczna (Technical Blueprint) jest aktualna i odzwierciedla implementację w kodzie źródłowym.
+
+===END MVP_ROADMAP===
+▸ Zakończono wypowiedź: Agent 1 — rozpisanie MVP Roadmap · poprawa 2/2
+▸ Kontrola jakości: dokument mvp_roadmap uzupełniony i zaakceptowany.
+▸ UWAGA: dokumenty wymagające ręcznego uzupełnienia: technical_blueprint. Nie przekazuj ich jako kompletnej specyfikacji przed poprawą.
+▸ Zapisano trzy dokumenty warsztatu: .agent/PRODUCT_BRIEF.md, .agent/TECHNICAL_BLUEPRINT.md, .agent/MVP_ROADMAP.md. Możesz przekazać kompletny plan agentowi; implementacja wymaga osobnego kliknięcia Koduj.
+Warsztat zakończony, ale dokumenty są niekompletne. Nie przekazuję ich jeszcze do kodowania: .agent/PRODUCT_BRIEF.md, .agent/TECHNICAL_BLUEPRINT.md i .agent/MVP_ROADMAP.md. Pełny zapis dyskusji: .agent/tasks/20261226_153043_976600_brainstorm.json. Uzupełnij dokumenty warsztatu i uruchom kontrolę ponownie; przekazanie do kodowania jest zablokowane. Implementację rozpocznij osobnym przyciskiem „Koduj”.
